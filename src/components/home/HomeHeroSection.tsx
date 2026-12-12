@@ -1,10 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import { useState, useRef, useEffect } from "react";
-import { AnimatePresence, motion, type Variants } from "framer-motion";
-import { ArrowRight, Play } from "lucide-react";
+import { motion, type Variants } from "framer-motion";
 
 /* =========================================================
    HERO BACKGROUND DRONE SHOTS (16:9 DESKTOP + 9:16 MOBILE)
@@ -77,7 +75,6 @@ interface HomeHeroSectionProps {
 }
 
 export default function HomeHeroSection({ data }: HomeHeroSectionProps) {
-  const [isOpen, setIsOpen] = useState(false);
   const [activeVideoIndex, setActiveVideoIndex] = useState(0);
   const [nextVideoPreload, setNextVideoPreload] = useState(false);
   const [shouldLoadVideo, setShouldLoadVideo] = useState(false);
@@ -110,13 +107,6 @@ export default function HomeHeroSection({ data }: HomeHeroSectionProps) {
   const headline = data?.headline || "Empowering Minds.";
   const highlightedHeadline = data?.highlightedHeadline || "Transforming Futures.";
   const description = data?.description || "Join a premier academic ecosystem designed to ignite innovation, foster global leadership, and drive impactful careers. Your legacy begins at Geeta University.";
-  const applyBadge = data?.applyPillBadge || "Apply Now";
-  const applyText = data?.applyPillText || "Admissions Open";
-  const applyUrl = data?.applyPillUrl || "https://admissions.geetauniversity.edu.in/";
-  const primaryLabel = data?.primaryCtaLabel || "About University";
-  const primaryUrl = data?.primaryCtaUrl === "/about" ? "/about-us" : (data?.primaryCtaUrl || "/about-us");
-  const secondaryLabel = data?.secondaryCtaLabel || "Campus Tour";
-  const secondaryUrl = data?.secondaryCtaUrl || "https://www.youtube.com/embed/arnFS6rf454";
 
   // Select 9:16 mobile video (< 768px) vs 16:9 desktop video (>= 768px)
   useEffect(() => {
@@ -318,141 +308,24 @@ export default function HomeHeroSection({ data }: HomeHeroSectionProps) {
           animate="visible"
           className="w-full max-w-3xl"
         >
-          {/* 1. ADMISSIONS PILL STATUS */}
-          <motion.div variants={itemVariants} className="mb-6">
-            <a
-              href={applyUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group inline-flex items-center gap-3 rounded-full border border-white/20 bg-white/10 p-1 pr-4 sm:pr-5 shadow-lg backdrop-blur-md transition-all duration-300 hover:border-[#E8871A] hover:bg-white/20 active:translate-y-0"
-            >
-              {/* Badge */}
-              <span className="flex items-center gap-2 rounded-full bg-[#E8871A] px-3 py-1 text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider text-white shadow-md">
-                <span className="relative flex h-2 w-2">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-white opacity-80" />
-                  <span className="relative inline-flex h-2 w-2 rounded-full bg-white" />
-                </span>
-                <span>{applyBadge}</span>
-              </span>
-
-              {/* Status Text */}
-              <span className="text-xs sm:text-sm font-semibold tracking-wider text-white transition-colors group-hover:text-amber-100">
-                {applyText}
-              </span>
-
-              {/* Arrow Indicator */}
-              <span className="flex h-6 w-6 items-center justify-center rounded-full bg-white/15 text-white transition-all duration-300 group-hover:bg-[#E8871A]">
-                <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5" />
-              </span>
-            </a>
-          </motion.div>
-
-          {/* 2. MAIN HEADLINE */}
+          {/* 1. MAIN HEADLINE */}
           <motion.h1
             variants={itemVariants}
             className="font-serif text-[clamp(2rem,4.5vw,4.25rem)] font-bold leading-[1.1] tracking-tight drop-shadow-[0_4px_16px_rgba(10,31,68,0.7)] break-words"
           >
             <span className="text-white block">{headline}</span>
-            <span className="text-[#E8871A] block mt-1">{highlightedHeadline}</span>
+            <span className="text-white block mt-1">{highlightedHeadline}</span>
           </motion.h1>
 
-          {/* 3. SUPPORTING DESCRIPTION */}
+          {/* 2. SUPPORTING DESCRIPTION */}
           <motion.p
             variants={itemVariants}
             className="mt-5 sm:mt-6 max-w-xl text-sm sm:text-base md:text-lg leading-relaxed text-slate-200 font-sans drop-shadow-[0_2px_8px_rgba(10,31,68,0.6)]"
           >
             {description}
           </motion.p>
-
-          {/* 4. PRIMARY + SECONDARY CTA BUTTONS */}
-          <motion.div
-            variants={itemVariants}
-            className="mt-8 flex flex-col sm:flex-row items-stretch sm:items-center gap-4"
-          >
-            <Link
-              href={primaryUrl}
-              className="group inline-flex items-center justify-center gap-2.5 rounded-full bg-[#E8871A] px-8 py-4 text-xs font-bold uppercase tracking-[1.5px] text-[#0A1F44] shadow-lg shadow-[#E8871A]/25 transition-all duration-300 hover:bg-amber-500 hover:-translate-y-0.5 active:translate-y-0"
-            >
-              <span>{primaryLabel}</span>
-              <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
-            </Link>
-
-            <button
-              type="button"
-              onClick={() => setIsOpen(true)}
-              className="group inline-flex items-center justify-center gap-3 rounded-full border border-white/30 bg-white/10 px-8 py-4 text-xs font-bold uppercase tracking-[1.5px] text-white backdrop-blur-md transition-all duration-300 hover:border-white/60 hover:bg-white/20 hover:-translate-y-0.5 active:translate-y-0"
-            >
-              <span className="flex h-6 w-6 items-center justify-center rounded-full bg-white text-[#0A1F44] transition-colors group-hover:bg-[#E8871A] group-hover:text-white">
-                <Play className="h-2.5 w-2.5 ml-0.5 fill-current" />
-              </span>
-              <span>{secondaryLabel}</span>
-            </button>
-          </motion.div>
         </motion.div>
       </div>
-
-      {/* =====================================================
-          YOUTUBE VIDEO MODAL (CAMPUS TOUR)
-      ===================================================== */}
-      <AnimatePresence>
-        {isOpen && (
-          <motion.div
-            className="fixed inset-0 z-[99999] flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm sm:p-8"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={() => setIsOpen(false)}
-            role="dialog"
-            aria-modal="true"
-            aria-label="Geeta University Virtual Campus Tour"
-          >
-            <motion.div
-              initial={{
-                opacity: 0,
-                scale: 0.94,
-                y: 20,
-              }}
-              animate={{
-                opacity: 1,
-                scale: 1,
-                y: 0,
-              }}
-              exit={{
-                opacity: 0,
-                scale: 0.94,
-                y: 20,
-              }}
-              transition={{
-                duration: 0.3,
-                ease: "easeOut",
-              }}
-              className="relative w-full max-w-5xl overflow-hidden rounded-2xl bg-black shadow-2xl"
-              onClick={(event) => event.stopPropagation()}
-            >
-              {/* Close Button */}
-              <button
-                type="button"
-                onClick={() => setIsOpen(false)}
-                aria-label="Close virtual campus tour"
-                className="absolute right-3 top-3 z-20 flex h-10 w-10 items-center justify-center rounded-full bg-black/60 text-2xl text-white backdrop-blur-md transition hover:bg-black/80"
-              >
-                &times;
-              </button>
-
-              {/* Video Iframe */}
-              <div className="aspect-video w-full">
-                <iframe
-                  title="Geeta University Virtual Campus Tour"
-                  src={secondaryUrl.includes("youtube") ? secondaryUrl : "https://www.youtube.com/embed/arnFS6rf454?autoplay=1"}
-                  className="h-full w-full border-0"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                  allowFullScreen
-                />
-              </div>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
     </section>
   );
 }
